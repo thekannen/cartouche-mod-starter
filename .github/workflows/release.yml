@@ -25,6 +25,13 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check it's your own mod
+        run: |
+          if grep -q '"id": *"my-mod"' mod/mod.json; then
+            echo "::error::mod/mod.json is still the starter's example. Put your own mod.json and main.gd in the mod folder: the files themselves, not a folder that holds them."
+            exit 1
+          fi
+
       - name: Build the ZIP and the release mod.json
         run: python3 tools/release.py --tag "$VERSION"
 

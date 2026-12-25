@@ -62,6 +62,12 @@ def _git(repo_root, mod_dir, *args):
     return rel, out
 
 
+def find_nested(mod_dir):
+    """A mod.json below the mod's own: a mod folder put inside the folder."""
+    nested = [p.relative_to(mod_dir) for p in mod_dir.rglob("mod.json") if p.parent != mod_dir]
+    return sorted(filter(_ships, nested))
+
+
 def tracked_files(repo_root, mod_dir):
     """The mod's files that git tracks and that ship, relative to mod_dir."""
     rel, out = _git(repo_root, mod_dir, "ls-files", "-z")
@@ -110,6 +116,11 @@ def build(mod_dir, out_dir, files=None, tag=None, repository=None):
     if tag is not None and tag != version:
         raise ReleaseError(f"the release is {tag!r}, but {mod_dir.name}/mod.json says version "
                            f"{version!r}. They must be the same: change one and try again")
+
+    nested = find_nested(mod_dir)
+    if nested:
+        raise ReleaseError(f"found a second mod.json, {mod_dir.name}/{nested[0].as_posix()}: a mod's files "
+                           f"go straight into {mod_dir.name}/, not in a folder inside it")
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

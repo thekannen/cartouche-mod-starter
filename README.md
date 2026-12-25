@@ -1,7 +1,7 @@
-# My Mod
+# YOUR MOD'S NAME
 
-> **New here?** This is a starter for a Wonderdraft mod. Press **Use this
-> template** to make your own copy, then follow
+> **New here?** This is a starter for a Wonderdraft mod. Sign in to
+> GitHub, press **Use this template** to make your own copy, then follow
 > [Sharing your mod](https://knownframe.com/cartouche/docs/mods/sharing/).
 > Never made a mod? Begin with
 > [Your first mod](https://knownframe.com/cartouche/docs/mods/your-first-mod/).
@@ -35,7 +35,7 @@ HOW TO USE IT: WHERE TO CLICK, AND WHAT HAPPENS.
 
 ## Supported versions
 
-Wonderdraft 1.1.8.2.
+Wonderdraft 1.1.8.2. (THE SAME VERSIONS AS IN YOUR mod.json.)
 
 ## Licence
 
